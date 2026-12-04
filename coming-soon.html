@@ -21,29 +21,53 @@
         linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
       background-attachment: fixed;
     }
-    h1 { margin: 0; line-height: .82; display: flex; flex-direction: column; align-items: center; }
+    main { width: 100%; max-width: 1180px; }
+    .top {
+      display: grid; grid-template-columns: auto 1fr; column-gap: 48px; align-items: center;
+      grid-template-areas: "seal title" "brand title";
+    }
+    .seal { grid-area: seal; justify-self: center; width: min(220px, 20vw); height: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); }
+    .brand { grid-area: brand; margin-top: 18px; text-align: center; }
+    .save-date {
+      display: inline-block; margin: 0 0 .6em; padding: 6px 14px; background: #fff; color: var(--green-deep);
+      font-weight: 900; font-stretch: 80%; text-transform: uppercase; letter-spacing: .14em; font-size: 1rem;
+      transform: skewX(-12deg); box-shadow: 4px 4px 0 var(--orange);
+    }
+    .assoc { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .98rem; line-height: 1.4; margin: 0; }
+    h1 { grid-area: title; justify-self: end; margin: 0; line-height: .82; display: flex; flex-direction: column; align-items: flex-end; }
     .t-year {
       font-family: "Archivo Black", "Arial Black", system-ui, sans-serif; font-weight: 400;
-      color: transparent; -webkit-text-stroke: 3px var(--orange); paint-order: stroke fill;
-      font-size: clamp(3rem, 15vw, 13rem);
+      color: transparent; -webkit-text-stroke: 2px var(--orange); paint-order: stroke fill;
+      font-size: clamp(2.6rem, 7.2vw, 6.5rem);
     }
     .t-word {
       font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em;
-      font-size: clamp(3rem, 15vw, 13rem); text-shadow: 6px 6px 0 var(--orange-dark);
+      font-size: clamp(2.6rem, 7.2vw, 6.5rem); text-shadow: 5px 5px 0 var(--orange-dark);
     }
     .soon {
-      display: inline-block; margin: 48px 0 0; padding: 10px 26px;
-      background: #fff; color: var(--green-deep);
+      display: inline-block; margin: 64px 0 0; padding: 10px 26px; background: #fff; color: var(--green-deep);
       font-weight: 900; font-stretch: 80%; text-transform: uppercase; letter-spacing: .18em;
       font-size: clamp(1.3rem, 3.6vw, 2.2rem);
       transform: skewX(-12deg); box-shadow: 6px 6px 0 var(--orange);
+    }
+    @media (max-width: 700px) {
+      .top { grid-template-columns: 1fr; grid-template-areas: "seal" "brand" "title"; row-gap: 0; }
+      .seal { width: 170px; }
+      h1 { justify-self: center; align-items: center; margin-top: 40px; }
+      .t-year, .t-word { font-size: clamp(2.6rem, 15vw, 6.5rem); }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1><span class="t-year">2027</span> <span class="t-word">Convention</span></h1>
-    <p class="soon">Coming Soon</p>
+    <div class="top">
+      <img class="seal" src="images/seal.png" alt="Florida A&amp;M University National Alumni Association seal" width="300" height="300">
+      <div class="brand">
+        <p class="save-date">Coming Soon</p>
+        <p class="assoc">Florida A&amp;M University<br>National Alumni Association</p>
+      </div>
+      <h1><span class="t-year">2027</span> <span class="t-word">Convention</span></h1>
+    </div>
   </main>
 </body>
 </html>
