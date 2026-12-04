@@ -14,14 +14,21 @@
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      min-height: 100vh; display: grid; place-items: center; text-align: center; color: #fff; padding: 40px 20px;
+      min-height: 100vh; display: flex; flex-direction: column; text-align: center; color: #fff;
       font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
       background:
         repeating-linear-gradient(-55deg, transparent 0 26px, rgba(255,255,255,.035) 26px 52px),
         linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
       background-attachment: fixed;
     }
-    main { width: 100%; max-width: 1180px; }
+    .site-header { background: var(--green-deep); border-bottom: 5px solid var(--orange); }
+    .bar { max-width: 1180px; margin: 0 auto; padding: 0 20px; min-height: 74px; display: flex; align-items: center; }
+    .bar-brand { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .bar-brand img { width: 48px; height: 48px; }
+    .bar-text { display: flex; flex-direction: column; line-height: 1; }
+    .bar-name { font-weight: 900; font-stretch: 70%; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .02em; }
+    .bar-sub { font-size: .78rem; color: var(--orange-light); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+    main { flex: 1; display: grid; place-items: center; width: 100%; max-width: 1180px; margin: 0 auto; padding: 40px 20px; }
     .top {
       display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 72px; align-items: center;
       grid-template-areas: "seal title" "brand title";
@@ -59,6 +66,17 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="bar">
+      <div class="bar-brand">
+        <img src="images/seal.png" alt="" width="48" height="48">
+        <span class="bar-text">
+          <span class="bar-name">FAMU NAA</span>
+          <span class="bar-sub">2027 Convention</span>
+        </span>
+      </div>
+    </div>
+  </header>
   <main>
     <div class="top">
       <img class="seal" src="images/seal.png" alt="Florida A&amp;M University National Alumni Association seal" width="300" height="300">
