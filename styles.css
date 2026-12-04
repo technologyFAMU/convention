@@ -517,3 +517,9 @@ p { margin: 0 0 1em; }
 .hero-bottom { margin-top: 104px; }
 @media (min-width: 1300px) { .hero::before { background-position: center, center calc(266px - 21.25vw); } }
 .countdown-label { display: inline-block; background: var(--green-deep); padding: 5px 12px; text-shadow: none; }
+
+/* Visit Jacksonville logo link */
+.visit-logo { display: inline-block; margin-top: 6px; border-radius: 50%; transition: transform .2s ease; }
+.visit-logo img { display: block; width: 140px; height: auto; }
+.visit-logo:hover, .visit-logo:focus-visible { transform: scale(1.05); }
+.visit-logo:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
