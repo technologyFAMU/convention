@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAMU NAA 2027 Convention · Coming Soon</title>
+  <meta name="description" content="The Florida A&amp;M University National Alumni Association 2027 Convention website is coming soon.">
+  <link rel="icon" href="images/seal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Archivo+Black&display=swap" rel="stylesheet">
+  <style>
+    :root { --green: #1B5633; --green-deep: #134226; --orange: #EE7624; --orange-light: #F9B27C; --orange-dark: #B04A0A; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; text-align: center; color: #fff; padding: 40px 20px;
+      font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        repeating-linear-gradient(-55deg, transparent 0 26px, rgba(255,255,255,.035) 26px 52px),
+        linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
+      background-attachment: fixed;
+    }
+    h1 { margin: 0; line-height: .82; display: flex; flex-direction: column; align-items: center; }
+    .t-year {
+      font-family: "Archivo Black", "Arial Black", system-ui, sans-serif; font-weight: 400;
+      color: transparent; -webkit-text-stroke: 3px var(--orange); paint-order: stroke fill;
+      font-size: clamp(3rem, 15vw, 13rem);
+    }
+    .t-word {
+      font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em;
+      font-size: clamp(3rem, 15vw, 13rem); text-shadow: 6px 6px 0 var(--orange-dark);
+    }
+    .soon {
+      display: inline-block; margin: 48px 0 0; padding: 10px 26px;
+      background: #fff; color: var(--green-deep);
+      font-weight: 900; font-stretch: 80%; text-transform: uppercase; letter-spacing: .18em;
+      font-size: clamp(1.3rem, 3.6vw, 2.2rem);
+      transform: skewX(-12deg); box-shadow: 6px 6px 0 var(--orange);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><span class="t-year">2027</span> <span class="t-word">Convention</span></h1>
+    <p class="soon">Coming Soon</p>
+  </main>
+</body>
+</html>
