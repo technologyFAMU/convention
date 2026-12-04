@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAMU NAA 2027 Convention · Coming Soon</title>
+  <meta name="description" content="The Florida A&amp;M University National Alumni Association 2027 Convention website is coming soon.">
+  <link rel="icon" href="images/seal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Archivo+Black&display=swap" rel="stylesheet">
+  <style>
+    :root { --green: #1B5633; --green-deep: #134226; --orange: #EE7624; --orange-light: #F9B27C; --orange-dark: #B04A0A; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column; text-align: center; color: #fff;
+      font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        repeating-linear-gradient(-55deg, transparent 0 26px, rgba(255,255,255,.035) 26px 52px),
+        linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
+      background-attachment: fixed;
+    }
+    .site-header { background: var(--green-deep); border-bottom: 5px solid var(--orange); }
+    .bar { max-width: 1180px; margin: 0 auto; padding: 0 20px; min-height: 74px; display: flex; align-items: center; }
+    .bar-brand { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .bar-brand img { width: 48px; height: 48px; }
+    .bar-text { display: flex; flex-direction: column; line-height: 1; }
+    .bar-name { font-weight: 900; font-stretch: 70%; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .02em; }
+    .bar-sub { font-size: .78rem; color: var(--orange-light); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+    main { flex: 1; display: grid; place-items: center; width: 100%; max-width: 1180px; margin: 0 auto; padding: 40px 20px; }
+    .top {
+      display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 72px; align-items: center;
+      grid-template-areas: "seal title" "brand title";
+    }
+    .seal { grid-area: seal; justify-self: center; width: min(220px, 20vw); height: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); }
+    .brand { grid-area: brand; margin-top: 18px; text-align: center; }
+    .save-date {
+      display: inline-block; margin: 0 0 .6em; padding: 6px 14px; background: #fff; color: var(--green-deep);
+      font-weight: 900; font-stretch: 80%; text-transform: uppercase; letter-spacing: .14em; font-size: 1rem;
+      transform: skewX(-12deg); box-shadow: 4px 4px 0 var(--orange);
+    }
+    .assoc { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .98rem; line-height: 1.4; margin: 0; }
+    h1 { grid-area: title; justify-self: end; margin: 0; line-height: .82; display: flex; flex-direction: column; align-items: flex-end; }
+    .t-year {
+      font-family: "Archivo Black", "Arial Black", system-ui, sans-serif; font-weight: 400;
+      color: transparent; -webkit-text-stroke: 2px var(--orange); paint-order: stroke fill;
+      font-size: clamp(2.6rem, 7.2vw, 6.5rem);
+    }
+    .t-word {
+      font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em;
+      font-size: clamp(2.6rem, 7.2vw, 6.5rem); text-shadow: 5px 5px 0 var(--orange-dark);
+    }
+    .soon {
+      display: inline-block; margin: 64px 0 0; padding: 10px 26px; background: #fff; color: var(--green-deep);
+      font-weight: 900; font-stretch: 80%; text-transform: uppercase; letter-spacing: .18em;
+      font-size: clamp(1.3rem, 3.6vw, 2.2rem);
+      transform: skewX(-12deg); box-shadow: 6px 6px 0 var(--orange);
+    }
+    @media (max-width: 700px) {
+      .top { grid-template-columns: 1fr; grid-template-areas: "seal" "brand" "title"; row-gap: 0; }
+      .seal { width: 170px; }
+      h1 { justify-self: center; align-items: center; margin-top: 40px; }
+      .t-year, .t-word { font-size: clamp(2.6rem, 15vw, 6.5rem); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <div class="bar-brand">
+        <img src="images/seal.png" alt="" width="48" height="48">
+        <span class="bar-text">
+          <span class="bar-name">FAMU NAA</span>
+          <span class="bar-sub">2027 Convention</span>
+        </span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="top">
+      <img class="seal" src="images/seal.png" alt="Florida A&amp;M University National Alumni Association seal" width="300" height="300">
+      <div class="brand">
+        <p class="save-date">Coming Soon</p>
+        <p class="assoc">Florida A&amp;M University<br>National Alumni Association</p>
+      </div>
+      <h1><span class="t-year">2027</span> <span class="t-word">Convention</span></h1>
+    </div>
+  </main>
+</body>
+</html>
