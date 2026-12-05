@@ -72,35 +72,53 @@
   }
   document.documentElement.classList.add('views-on');
 
-  // Page turn from the corner at the bottom right: copy what's on screen,
-  // switch to the next section underneath, then peel the copy away.
+  // Page turn from the fold at the bottom right of the page. Only the page
+  // turns: the footer stays put. The current page is copied onto a sheet that
+  // peels away from the fold, uncovering a copy of the next page; then the
+  // real page switches underneath and the copies are removed.
   var main = document.getElementById('main');
   var header = document.querySelector('.site-header');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var turning = null;
 
-  function snapshot() {
+  function pageCopy(viewName) {
+    var c = main.cloneNode(true);
+    c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    c.querySelectorAll('.page-corner').forEach(function (el) { el.remove(); });
+    if (viewName) c.querySelectorAll('[data-view]').forEach(function (v) {
+      v.classList.toggle('is-active', v.getAttribute('data-view') === viewName);
+    });
+    var box = document.createElement('div');
+    box.className = 'turn-copy';
+    box.setAttribute('aria-hidden', 'true');
+    box.appendChild(c);
+    return box;
+  }
+
+  function snapshot(nextView) {
     if (calm.matches || !main) return null;
     var top = header ? header.getBoundingClientRect().bottom : 0;
+    var r = main.getBoundingClientRect();
+    var bottom = Math.min(window.innerHeight, r.bottom);   // the fold
+    if (bottom - top < 40) return null;
     var layer = document.createElement('div');
     layer.className = 'turn-layer';
     layer.style.top = top + 'px';
+    layer.style.height = (bottom - top) + 'px';
+    var under = pageCopy(nextView);                          // next page, from its top
+    under.style.top = '0px';
     var sheet = document.createElement('div');
     sheet.className = 'turn-sheet';
-    var copy = document.createElement('div');
-    copy.className = 'turn-copy';
-    copy.appendChild(main.cloneNode(true));
-    var foot = document.querySelector('.site-footer');
-    if (foot) copy.appendChild(foot.cloneNode(true));
-    copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
-    copy.setAttribute('aria-hidden', 'true');
-    copy.style.top = (main.getBoundingClientRect().top - top) + 'px';
-    sheet.appendChild(copy);
+    var cur = pageCopy(null);                                // this page, as it sits now
+    cur.style.top = (r.top - top) + 'px';
+    sheet.appendChild(cur);
     var wrap = document.createElement('div');
     wrap.className = 'turn-flap-wrap';
     var flap = document.createElement('div');
     flap.className = 'turn-flap';
     wrap.appendChild(flap);
+    layer.appendChild(under);
     layer.appendChild(sheet);
     layer.appendChild(wrap);
     return { layer: layer, sheet: sheet, flap: flap };
@@ -126,7 +144,7 @@
   }
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-  function peel(parts) {
+  function peel(parts, done) {
     if (turning) { turning.layer.remove(); }
     turning = parts;
     document.body.appendChild(parts.layer);
@@ -154,7 +172,7 @@
       var ang = Math.atan2(-nx, ny) * 180 / Math.PI;
       parts.flap.style.background = 'linear-gradient(' + ang + 'deg, #ffffff 0%, #f6f1e7 35%, #e2d9c8 100%)';
       if (t < 1) requestAnimationFrame(frame);
-      else { parts.layer.remove(); turning = null; }
+      else { if (done) done(); parts.layer.remove(); turning = null; }
     }
     requestAnimationFrame(frame);
   }
@@ -176,10 +194,11 @@
   }
   if (corner) corner.addEventListener('click', function (e) {
     e.preventDefault();
-    var parts = snapshot();
-    if (parts) { document.body.appendChild(parts.layer); }
-    location.hash = corner.getAttribute('href');
-    if (parts) peel(parts);
+    if (turning) return;
+    var href = corner.getAttribute('href');
+    var parts = snapshot(nextName());
+    if (!parts) { location.hash = href; return; }
+    peel(parts, function () { location.hash = href; });
   });
 
   window.addEventListener('hashchange', function () { showView(); setCorner(); });
