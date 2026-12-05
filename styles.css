@@ -542,20 +542,42 @@ p { margin: 0 0 1em; }
   color: transparent;
 }
 
-/* Page turn when switching sections: the new page swings in from its spine on the left */
+/* Page turn: a copy of the old page peels away from the bottom-right corner,
+   showing the back of the sheet as it folds, and uncovers the new page. */
 .views-on body { overflow-x: clip; }
-.page-turn {
-  position: relative; transform-origin: left center; backface-visibility: hidden;
-  animation: page-turn .75s cubic-bezier(.22,.75,.25,1) both;
+.turn-layer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.turn-sheet { position: absolute; inset: 0; background: var(--bg); overflow: hidden; }
+.turn-copy { position: absolute; left: 0; right: 0; }
+.turn-flap-wrap { position: absolute; inset: 0; filter: drop-shadow(-6px 8px 12px rgba(0,0,0,.28)); }
+.turn-flap { position: absolute; inset: 0; }
+
+/* Turn-the-page corner at the bottom right of each page, just above the footer */
+#main { position: relative; }
+.page-corner { display: none; }
+.views-on .page-corner {
+  display: block; position: absolute; right: 0; bottom: 0; z-index: 6;
+  width: 180px; height: 180px; text-decoration: none;
 }
-.page-turn::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40;
-  background: linear-gradient(to right, rgba(0,0,0,.28), rgba(0,0,0,.06) 35%, rgba(255,255,255,0) 70%);
-  animation: page-shade .75s ease-out both;
+.page-corner::before {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 30px; height: 30px;
+  background: linear-gradient(315deg, var(--green-deep) 0 49%, rgba(0,0,0,.25) 49.5%, #fffdf8 51%, #f1eadc 70%, #ddd3bf 100%);
+  filter: drop-shadow(-3px -3px 5px rgba(0,0,0,.25));
+  transition: width .35s cubic-bezier(.3,1.4,.5,1), height .35s cubic-bezier(.3,1.4,.5,1);
 }
-@keyframes page-turn {
-  0%   { transform: perspective(2400px) rotateY(-88deg); }
-  100% { transform: perspective(2400px) rotateY(0deg); }
+.page-corner-label {
+  position: absolute; right: 9px; bottom: 9px; text-align: right; color: #fff;
+  font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.15;
+  opacity: 0; transition: opacity .2s;
 }
-@keyframes page-shade { 0% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .page-turn, .page-turn::after { animation: none; } }
+.page-corner-label b { display: block; color: var(--orange-light); font-size: .95rem; letter-spacing: .02em; }
+.page-corner:hover::before, .page-corner:focus-visible::before { width: 172px; height: 172px; }
+.page-corner:hover .page-corner-label, .page-corner:focus-visible .page-corner-label { opacity: 1; transition-delay: .12s; }
+.page-corner:focus-visible { outline: none; }
+.page-corner:focus-visible::before { box-shadow: inset 0 0 0 3px var(--orange); }
+@media (hover: none) {
+  .page-corner::before { width: 64px; height: 64px; }
+  .views-on .page-corner { width: 80px; height: 80px; }
+  .page-corner-label { opacity: 1; right: 5px; bottom: 5px; font-size: .55rem; }
+  .page-corner-label b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .page-corner::before { transition: none; } }
