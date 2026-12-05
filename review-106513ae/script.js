@@ -71,7 +71,21 @@
     window.scrollTo(0, 0);
   }
   document.documentElement.classList.add('views-on');
-  window.addEventListener('hashchange', showView);
+
+  // Page-turn effect when switching sections from the menu
+  var main = document.getElementById('main');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function turnPage() {
+    if (calm.matches || !main) return;
+    main.classList.remove('page-turn');
+    void main.offsetWidth; // restart the animation
+    main.classList.add('page-turn');
+  }
+  if (main) main.addEventListener('animationend', function (e) {
+    if (e.target === main) main.classList.remove('page-turn');
+  });
+
+  window.addEventListener('hashchange', function () { showView(); turnPage(); });
   showView();
 
   // Placeholder links that aren't live yet
