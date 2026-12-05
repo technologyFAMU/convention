@@ -577,7 +577,6 @@ p { margin: 0 0 1em; }
 @media (hover: none) {
   .page-corner::before { width: 64px; height: 64px; }
   .views-on .page-corner { width: 80px; height: 80px; }
-  .page-corner-label { opacity: 1; right: 5px; bottom: 5px; font-size: .55rem; }
-  .page-corner-label b { display: none; }
+  .page-corner-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .page-corner::before { transition: none; } }
