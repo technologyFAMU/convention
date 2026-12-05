@@ -533,3 +533,11 @@ p { margin: 0 0 1em; }
 
 /* Placeholders still to confirm: shown in red so none are missed */
 .ph { color: #D7141E; font-weight: 700; }
+
+/* Footer RATTLERS: letters filled with photo cutouts, one photo per letter */
+.footer-word span {
+  display: inline-block;
+  background: url("images/rattlers-fill.jpg") center / 100% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
