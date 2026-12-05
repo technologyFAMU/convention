@@ -514,7 +514,7 @@ p { margin: 0 0 1em; }
 .photo-track li:hover .photo-cap { opacity: 1; transform: none; }
 @media (max-width: 860px) { .photo-cap { left: 5px; right: 5px; bottom: 5px; font-size: .78rem; padding: 7px 8px; } }
 .photo-cap-sub { display: block; font-size: .82em; font-weight: 600; opacity: .9; margin-top: 2px; }
-.hero-bottom { margin-top: 104px; }
+.hero-bottom { margin-top: 128px; }
 @media (min-width: 1300px) { .hero::before { background-position: center, center calc(266px - 21.25vw); } }
 .countdown-label { display: inline-block; background: var(--green-deep); padding: 5px 12px; text-shadow: none; }
 
