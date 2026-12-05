@@ -541,3 +541,21 @@ p { margin: 0 0 1em; }
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
 }
+
+/* Page turn when switching sections: the new page swings in from its spine on the left */
+.views-on body { overflow-x: clip; }
+.page-turn {
+  position: relative; transform-origin: left center; backface-visibility: hidden;
+  animation: page-turn .75s cubic-bezier(.22,.75,.25,1) both;
+}
+.page-turn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40;
+  background: linear-gradient(to right, rgba(0,0,0,.28), rgba(0,0,0,.06) 35%, rgba(255,255,255,0) 70%);
+  animation: page-shade .75s ease-out both;
+}
+@keyframes page-turn {
+  0%   { transform: perspective(2400px) rotateY(-88deg); }
+  100% { transform: perspective(2400px) rotateY(0deg); }
+}
+@keyframes page-shade { 0% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .page-turn, .page-turn::after { animation: none; } }
