@@ -587,3 +587,5 @@ p { margin: 0 0 1em; }
 }
 [data-view="registration"], [data-view="schedule"] { clip-path: none; padding: 96px 0; }
 @media (max-width: 640px) { [data-view="registration"], [data-view="schedule"] { padding: 64px 0; } }
+.reg-card .tier-flag { font-size: 1.2rem; padding: 8px 22px; top: -26px; }
+@media (max-width: 640px) { .reg-card .tier-flag { font-size: 1rem; padding: 7px 16px; top: -22px; } }
