@@ -578,3 +578,10 @@ p { margin: 0 0 1em; }
 #vendors .card .btn { align-self: center; }
 .vendor-contact { margin: 40px 0 0; text-align: center; font-size: 1.15rem; }
 .nav-links a, .brand-sub, .brand-name { white-space: nowrap; }
+
+/* Registration: orange with diagonal stripes, like the green on the home page */
+.section-orange {
+  background:
+    repeating-linear-gradient(-55deg, transparent 0 26px, rgba(255,255,255,.07) 26px 52px),
+    linear-gradient(160deg, #F2802F 0%, #E0681A 100%);
+}
