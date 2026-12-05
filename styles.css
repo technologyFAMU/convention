@@ -476,7 +476,7 @@ p { margin: 0 0 1em; }
 .socials .si-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .socials { flex: 1 1 360px; justify-content: flex-end; gap: 10px 20px; }
 @media (max-width: 640px) { .socials { flex: none; justify-content: center; } }
-@media (max-width: 640px) { .footer-word { font-size: 13vw; -webkit-text-stroke-width: 1.5px; margin-top: 22px; } }
+@media (max-width: 640px) { .footer-word { font-size: 18vw; -webkit-text-stroke-width: 1.5px; margin-top: 22px; } }
 
 /* Skyline photo at the bottom of Hotel & Travel */
 #travel { padding-bottom: 0; }
