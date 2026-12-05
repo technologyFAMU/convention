@@ -128,7 +128,7 @@ p { margin: 0 0 1em; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 920px) {
+@media (max-width: 1180px) {
   .nav-toggle { display: block; }
   .nav-links {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
@@ -572,3 +572,9 @@ p { margin: 0 0 1em; }
   .views-on .page-corner { width: 80px; height: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .page-corner::before { transition: none; } }
+
+/* Vendors */
+#vendors .card h3 { text-align: center; }
+#vendors .card .btn { align-self: center; }
+.vendor-contact { margin: 40px 0 0; text-align: center; font-size: 1.15rem; }
+.nav-links a, .brand-sub, .brand-name { white-space: nowrap; }
