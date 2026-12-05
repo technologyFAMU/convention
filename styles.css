@@ -585,5 +585,5 @@ p { margin: 0 0 1em; }
     repeating-linear-gradient(-55deg, transparent 0 26px, rgba(255,255,255,.07) 26px 52px),
     linear-gradient(160deg, #F2802F 0%, #E0681A 100%);
 }
-#registration { clip-path: none; padding: 96px 0; }
-@media (max-width: 640px) { #registration { padding: 64px 0; } }
+#registration, #schedule { clip-path: none; padding: 96px 0; }
+@media (max-width: 640px) { #registration, #schedule { padding: 64px 0; } }
