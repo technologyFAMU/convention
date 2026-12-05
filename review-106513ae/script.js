@@ -178,8 +178,8 @@
   }
 
   // The corner always points to the next section in menu order
-  var order = ['home', 'welcome', 'schedule', 'travel', 'registration', 'faq', 'vendors'];
-  var labels = { home: 'Home', welcome: 'Welcome', schedule: 'Schedule', travel: 'Hotel & Travel', registration: 'Registration', vendors: 'Vendors', faq: 'FAQ' };
+  var order = ['home', 'welcome', 'schedule', 'travel', 'registration', 'gala', 'faq', 'vendors'];
+  var labels = { home: 'Home', welcome: 'Welcome', schedule: 'Schedule', travel: 'Hotel & Travel', registration: 'Registration', gala: 'Gala', vendors: 'Vendors', faq: 'FAQ' };
   var corner = document.querySelector('.page-corner');
   function nextName() {
     var cur = location.hash.replace('#', '');
