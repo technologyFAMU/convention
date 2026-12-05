@@ -173,7 +173,6 @@
     var n = nextName();
     corner.setAttribute('href', n === 'home' ? '#top' : '#' + n);
     corner.setAttribute('aria-label', 'Turn the page: ' + labels[n]);
-    corner.querySelector('b').textContent = labels[n];
   }
   if (corner) corner.addEventListener('click', function (e) {
     e.preventDefault();
