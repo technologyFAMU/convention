@@ -479,7 +479,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) { .footer-word { font-size: 18vw; -webkit-text-stroke-width: 1.5px; margin-top: 22px; } }
 
 /* Skyline photo at the bottom of Hotel & Travel */
-#travel { padding-bottom: 0; }
+[data-view="travel"] { padding-bottom: 0; }
 .travel-photo { display: block; width: 100%; max-width: none; height: auto; margin-top: 40px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%); }
 
 /* Hero: plain text link to the schedule (no button box) */
@@ -525,11 +525,11 @@ p { margin: 0 0 1em; }
 .visit-logo:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
 /* Travel cards: larger, centered titles */
-#travel .card { padding: 40px 34px; min-height: 460px; font-size: 1.1rem; }
-#travel .card h3 { text-align: center; font-size: clamp(1.45rem, 2.1vw, 1.75rem); margin-bottom: .7em; }
-#travel .card .btn { align-self: center; }
-@media (min-width: 1240px) { #travel .cards { margin-left: -30px; margin-right: -30px; } }
-@media (max-width: 900px) { #travel .card { min-height: 0; padding: 32px 26px; } }
+[data-view="travel"] .card { padding: 40px 34px; min-height: 460px; font-size: 1.1rem; }
+[data-view="travel"] .card h3 { text-align: center; font-size: clamp(1.45rem, 2.1vw, 1.75rem); margin-bottom: .7em; }
+[data-view="travel"] .card .btn { align-self: center; }
+@media (min-width: 1240px) { [data-view="travel"] .cards { margin-left: -30px; margin-right: -30px; } }
+@media (max-width: 900px) { [data-view="travel"] .card { min-height: 0; padding: 32px 26px; } }
 
 /* Placeholders still to confirm: shown in red so none are missed */
 .ph { color: #D7141E; font-weight: 700; }
@@ -545,7 +545,7 @@ p { margin: 0 0 1em; }
 /* Page turn: a copy of the old page peels away from the bottom-right corner,
    showing the back of the sheet as it folds, and uncovers the new page. */
 .views-on body { overflow-x: clip; }
-.turn-layer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.turn-layer { position: fixed; left: 0; right: 0; z-index: 45; pointer-events: none; overflow: hidden; background: var(--bg); }
 .turn-sheet { position: absolute; inset: 0; background: var(--bg); overflow: hidden; }
 .turn-copy { position: absolute; left: 0; right: 0; }
 .turn-flap-wrap { position: absolute; inset: 0; filter: drop-shadow(-6px 8px 12px rgba(0,0,0,.28)); }
@@ -574,8 +574,8 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) { .page-corner::before { transition: none; } }
 
 /* Vendors */
-#vendors .card h3 { text-align: center; }
-#vendors .card .btn { align-self: center; }
+[data-view="vendors"] .card h3 { text-align: center; }
+[data-view="vendors"] .card .btn { align-self: center; }
 .vendor-contact { margin: 40px 0 0; text-align: center; font-size: 1.15rem; }
 .nav-links a, .brand-sub, .brand-name { white-space: nowrap; }
 
@@ -585,5 +585,5 @@ p { margin: 0 0 1em; }
     repeating-linear-gradient(-55deg, transparent 0 26px, rgba(255,255,255,.07) 26px 52px),
     linear-gradient(160deg, #F2802F 0%, #E0681A 100%);
 }
-#registration, #schedule { clip-path: none; padding: 96px 0; }
-@media (max-width: 640px) { #registration, #schedule { padding: 64px 0; } }
+[data-view="registration"], [data-view="schedule"] { clip-path: none; padding: 96px 0; }
+@media (max-width: 640px) { [data-view="registration"], [data-view="schedule"] { padding: 64px 0; } }
