@@ -12,6 +12,9 @@
   menu.addEventListener('click', function (e) {
     if (e.target.closest('a')) setMenu(false);
   });
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
   });
