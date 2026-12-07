@@ -130,14 +130,19 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 1180px) {
   .nav-toggle { display: block; }
+  /* Slide-out panel: comes in from the right edge, moving left */
   .nav-links {
-    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    display: flex; position: absolute; right: 0; top: 100%; margin-top: 5px;
+    width: min(280px, 78vw); height: calc(100dvh - 79px); overflow-y: auto;
     flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--green-deep); border-bottom: 5px solid var(--orange); padding: 8px 20px 22px;
-}
-  .nav-links.open { display: flex; }
-  .nav-links a:not(.btn) { padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.12); }
-  .nav-links .btn { margin: 18px 0 0; width: 100%; }
+    background: var(--green-deep); border-left: 5px solid var(--orange); padding: 10px 22px 24px;
+    box-shadow: -10px 0 24px rgba(0,0,0,.3);
+    transform: translateX(105%); visibility: hidden;
+    transition: transform .3s ease, visibility 0s linear .3s;
+  }
+  .nav-links.open { transform: translateX(0); visibility: visible; transition: transform .3s ease, visibility 0s; }
+  .nav-links a:not(.btn) { font-size: .78rem; padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .nav-links .btn { margin: 18px 0 0; width: 100%; font-size: .8rem; }
 }
 
 /* 2. Hero
@@ -591,3 +596,4 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) { .reg-card .tier-flag { font-size: 1rem; padding: 7px 16px; top: -22px; } }
 /* No page turn on phones */
 @media (max-width: 640px) { .views-on .page-corner { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-links { transition: none !important; } }
