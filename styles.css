@@ -597,3 +597,7 @@ p { margin: 0 0 1em; }
 /* No page turn on phones */
 @media (max-width: 640px) { .views-on .page-corner { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-links { transition: none !important; } }
+/* Welcome letter signature */
+.welcome-sign { margin: 26px 0 28px; display: flex; flex-direction: column; line-height: 1.25; }
+.welcome-sign-name { font-family: var(--script); font-weight: 400; font-size: 2.1rem; color: var(--green-deep); }
+.welcome-sign-title { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-dark, #B04A0A); }
