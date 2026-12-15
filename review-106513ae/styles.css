@@ -601,3 +601,17 @@ p { margin: 0 0 1em; }
 .welcome-sign { margin: 26px 0 28px; display: flex; flex-direction: column; line-height: 1.25; }
 .welcome-sign-name { font-family: var(--script); font-weight: 400; font-size: 2.1rem; color: var(--green-deep); }
 .welcome-sign-title { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-dark, #B04A0A); }
+/* President photo above the poster on the Welcome page */
+.about-grid:has(.about-side) { align-items: start; }
+.about-side { display: flex; flex-direction: column; align-items: center; gap: 56px; min-width: 0; }
+.about-side .poster { width: 100%; }
+.president-photo {
+  width: min(100%, 380px);
+  filter: drop-shadow(14px 16px 14px rgba(0,0,0,.32)) drop-shadow(3px 4px 4px rgba(0,0,0,.18));
+}
+.president-photo img {
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+}
+@media (max-width: 920px) { .president-photo { width: min(80%, 340px); } }
